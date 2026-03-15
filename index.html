@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Annoying Birthdate Picker</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#ffffff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.box{
+    border:1px solid #000;
+    padding:30px;
+    text-align:center;
+    width:350px;
+}
+
+.date{
+    font-size:22px;
+    margin:20px 0;
+}
+
+button{
+    padding:10px 18px;
+    margin:5px;
+    font-size:16px;
+    cursor:pointer;
+}
+</style>
+
+</head>
+<body>
+
+<div class="box">
+
+<h2>ENTER YOUR BIRTH DATE</h2>
+
+<div class="date" id="dateDisplay"></div>
+
+<div>
+<button onclick="earlier()">Earlier</button>
+<button onclick="later()">Later</button>
+</div>
+
+<div style="margin-top:10px;">
+<button onclick="correct()">That's my birthdate</button>
+</div>
+
+</div>
+
+<script>
+
+let minDate = new Date(1900,0,1);
+let maxDate = new Date();
+let currentDate;
+
+function randomDate(min,max){
+
+    const start = min.getTime();
+    const end = max.getTime();
+
+    const randomTime = start + Math.random()*(end-start);
+
+    const d = new Date(randomTime);
+    d.setHours(0,0,0,0);
+
+    return d;
+}
+
+function formatDate(d){
+
+    return d.toLocaleDateString(
+        "en-US",
+        {year:"numeric",month:"long",day:"numeric"}
+    );
+}
+
+function newGuess(){
+
+    currentDate = randomDate(minDate,maxDate);
+
+    document.getElementById("dateDisplay").innerText =
+        formatDate(currentDate);
+}
+
+function earlier(){
+
+    maxDate = new Date(currentDate);
+    maxDate.setDate(maxDate.getDate()-1);
+
+    newGuess();
+}
+
+function later(){
+
+    minDate = new Date(currentDate);
+    minDate.setDate(minDate.getDate()+1);
+
+    newGuess();
+}
+
+function correct(){
+
+    alert("Birthdate selected: " + formatDate(currentDate));
+}
+
+newGuess();
+
+</script>
+
+</body>
+</html>
